@@ -18,8 +18,8 @@ export function InteractiveDotGrid() {
     const BASE_R = 1.2     // base dot radius
     const GLOW_R = 4.5     // max radius near cursor
     const GLOW_DIST = 110  // influence radius in px
-    const DOT_COLOR = '#c4b5fd'
-    const GLOW_COLOR = '#7c3aed'
+    const DOT_COLOR = '#5183b9'
+    const GLOW_COLOR = '#229eff'
 
     let W = 0, H = 0
 

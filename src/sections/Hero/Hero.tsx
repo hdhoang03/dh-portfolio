@@ -1,200 +1,65 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, type Variants, useInView, useMotionValue, useSpring } from 'framer-motion'
-import { TypeAnimation } from 'react-type-animation'
-import { personalInfo } from '../../data/portfolioData'
-import { TechStackFolder } from '../../components/common/TechStackFolder'
+﻿import { ArrowDown, ArrowUpRight, Mail, MapPin } from 'lucide-react'
+import { personalInfo as me } from '../../data/portfolioData'
 import { InteractiveDotGrid } from '../../components/common/InteractiveDotGrid'
 
-// ─── Animated Counter ─────────────────────────────────────────────────────────
-function AnimatedCounter({ target, suffix = '' }: { target: number; suffix?: string }) {
-  const ref = useRef<HTMLParagraphElement>(null)
-  const inView = useInView(ref, { once: true })
-  const motionVal = useMotionValue(0)
-  const spring = useSpring(motionVal, { stiffness: 80, damping: 20 })
-  const [display, setDisplay] = useState('0')
-
-  useEffect(() => {
-    if (inView) motionVal.set(target)
-  }, [inView, motionVal, target])
-
-  useEffect(() => {
-    return spring.on('change', (v) => setDisplay(Math.round(v).toString()))
-  }, [spring])
-
+function StackArt() {
   return (
-    <p ref={ref} className="text-xl sm:text-2xl font-bold tracking-tight" style={{ color: 'var(--color-text)' }}>
-      {display}{suffix}
-    </p>
+    <svg className="stack-art" viewBox="0 0 500 440" aria-hidden="true">
+      <defs>
+        <linearGradient id="face" x2="1" y2="1">
+          <stop stopColor="#163880"/><stop offset=".55" stopColor="#0d2350"/><stop offset="1" stopColor="#1559ab"/>
+        </linearGradient>
+        <linearGradient id="edge">
+          <stop stopColor="#2768ff"/><stop offset=".48" stopColor="#1437a4"/><stop offset=".52" stopColor="#071f59"/><stop offset="1" stopColor="#168dea"/>
+        </linearGradient>
+        <path id="plate" d="M84 130L232 53Q250 44 268 53L416 130Q434 140 416 150L268 227Q250 236 232 227L84 150Q66 140 84 130Z"/>
+        <pattern id="mesh" width="42" height="22" patternUnits="userSpaceOnUse">
+          <path d="M0 0L42 22M0 22L42 0" stroke="#76c5ff" opacity=".23" strokeWidth=".8"/>
+        </pattern>
+      </defs>
+      <g fill="none" stroke="#418cff" opacity=".5">
+        <use href="#plate" transform="translate(-63 186) scale(1.25 1)" strokeDasharray="4 5"/>
+        {[90,250,410].map(x=><path key={x} d={`M${x} 60v300`} strokeDasharray="3 6"/>)}
+      </g>
+      {[145,73,0].map(y=><g key={y} transform={`translate(0 ${y})`}>
+        <path d="M75 140v20q0 6 9 11l148 77q18 9 36 0l148-77q9-5 9-11v-20" fill="url(#edge)" stroke="#488fff"/>
+        <use href="#plate" fill="url(#face)" stroke="#75dfff" strokeWidth="2"/>
+        <use href="#plate" fill="url(#mesh)"/>
+        <path d="M98 165l42 22" stroke="#59eaff" strokeWidth="3" strokeLinecap="round"/>
+        {[0,1,2].map(i=><circle key={i} cx={393-i*10} cy={172+i*5} r="2.5" fill="#78ffff"/>)}
+      </g>)}
+      <path d="M211 117l-44 23 44 23m78-46 44 23-44 23m-19-59-40 72" stroke="#dafbff" fill="none" strokeWidth="10" strokeLinejoin="round" strokeLinecap="round"/>
+      {['React','Spring Boot','Redis'].map((label,i)=><g key={label} transform={['translate(329 47)','translate(4 228)','translate(351 335)'][i]}>
+        <rect width={i===1?134:94} height="34" rx="8" fill="#0a1933" stroke="#3864a3"/>
+        <circle cx="16" cy="17" r="3" fill="#56daff"/><text x="28" y="22" fill="#d4eaff" fontFamily="monospace" fontSize="14">{label}</text>
+      </g>)}
+    </svg>
   )
 }
 
-const containerVariants: Variants = {
-	hidden: {},
-	visible: { transition: { staggerChildren: 0.12 } },
-}
-
-const itemVariants: Variants = {
-	hidden: { opacity: 0, y: 24 },
-	visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
-}
-
-// Mobile: flat list of key tech names shown as chips below CTAs
-const mobileTech = ['Java', 'Spring Boot', 'React', 'Docker', 'Redis', 'TypeScript']
-
 export function Hero() {
-	return (
-		<section
-			id="hero"
-			className="relative min-h-screen flex items-center overflow-hidden"
-		>
-			{/* Interactive dot grid */}
-			<InteractiveDotGrid />
-
-			{/* Subtle decorative blobs */}
-			<div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-				<div
-					className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl"
-					style={{ background: 'radial-gradient(circle, #c4b5fd, transparent 70%)' }}
-				/>
-				<div
-					className="absolute bottom-0 -left-20 w-[350px] h-[350px] rounded-full opacity-15 blur-3xl"
-					style={{ background: 'radial-gradient(circle, #ddd6fe, transparent 70%)' }}
-				/>
-			</div>
-
-			<div className="relative z-10 max-w-5xl mx-auto px-6 pt-28 pb-20 w-full">
-				<div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-					{/* ── Left: Text ── */}
-					<motion.div variants={containerVariants} initial="hidden" animate="visible">
-						{/* Available badge */}
-						<motion.div variants={itemVariants} className="mb-6">
-							<span
-								className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium"
-								style={{ background: '#dcfce7', color: '#15803d', border: '1px solid #bbf7d0' }}
-							>
-								<span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-								Available for opportunities
-							</span>
-						</motion.div>
-
-						{/* Name */}
-						<motion.h1
-							variants={itemVariants}
-							className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] mb-4 tracking-tight"
-							style={{ color: 'var(--color-text)' }}
-						>
-							Ho Dang<br />
-							<span className="gradient-text">Hoang</span>
-						</motion.h1>
-
-						{/* Role — typewriter */}
-						<motion.div variants={itemVariants} className="text-base sm:text-lg font-semibold mb-3" style={{ color: 'var(--color-accent)', minHeight: '1.75rem' }}>
-							<TypeAnimation
-								sequence={[
-									'Full-Stack Developer', 2200,
-									'Backend Engineer', 2000,
-									'Java · Spring Boot', 2000,
-									'System Designer', 2000,
-								]}
-								repeat={Infinity}
-								cursor
-							/>
-						</motion.div>
-
-						{/* Description */}
-						<motion.p
-							variants={itemVariants}
-							className="text-sm sm:text-base leading-relaxed mb-8 max-w-md"
-							style={{ color: 'var(--color-text-2)' }}
-						>
-							I build scalable backend systems with Java &amp; Spring Boot, and ship full-stack products from concept to production.
-						</motion.p>
-
-						{/* CTAs */}
-						<motion.div variants={itemVariants} className="flex flex-wrap gap-3 mb-8">
-							<a
-								id="hero-contact"
-								href={`mailto:${personalInfo.email}`}
-								className="px-6 py-3 rounded-full text-sm font-semibold transition-all hover:opacity-90 hover:scale-105 active:scale-95"
-								style={{ background: 'var(--color-accent)', color: '#fff' }}
-							>
-								Get in touch
-							</a>
-							<a
-								id="hero-github"
-								href={personalInfo.github}
-								target="_blank"
-								rel="noreferrer"
-								className="px-6 py-3 rounded-full text-sm font-semibold transition-all hover:scale-105 active:scale-95"
-								style={{ background: 'var(--color-surface)', color: 'var(--color-accent)', border: '1.5px solid var(--color-border)' }}
-							>
-								View GitHub
-							</a>
-							<a
-								id="hero-cv"
-								href={personalInfo.cv}
-								target="_blank"
-								rel="noreferrer"
-								className="px-6 py-3 rounded-full text-sm font-semibold transition-all hover:scale-105 active:scale-95"
-								style={{ background: 'var(--color-surface)', color: 'var(--color-accent)', border: '1.5px solid var(--color-border)' }}
-							>
-								View CV
-							</a>
-						</motion.div>
-
-						{/* Mobile: tech chips (shown instead of folder) */}
-						<motion.div variants={itemVariants} className="flex flex-wrap gap-2 mb-10 lg:hidden">
-							{mobileTech.map((t) => (
-								<span
-									key={t}
-									className="px-3 py-1 rounded-full text-xs font-semibold"
-									style={{ background: 'var(--color-accent-light)', color: 'var(--color-accent)' }}
-								>
-									{t}
-								</span>
-							))}
-						</motion.div>
-
-						{/* Stats — animated counters */}
-						<motion.div variants={itemVariants} className="flex gap-8">
-							{[
-								{ target: 3, suffix: '+', label: 'Projects shipped' },
-								{ target: 2, suffix: '+', label: 'Companies' },
-								{ target: 790, suffix: '', label: 'TOEIC score' },
-							].map((stat) => (
-								<div key={stat.label}>
-									<AnimatedCounter target={stat.target} suffix={stat.suffix} />
-									<p className="text-xs mt-0.5" style={{ color: 'var(--color-muted)' }}>
-										{stat.label}
-									</p>
-								</div>
-							))}
-						</motion.div>
-					</motion.div>
-
-					{/* ── Right: Tech Stack Folder (desktop only) ── */}
-					<motion.div
-						initial={{ opacity: 0, scale: 0.92 }}
-						animate={{ opacity: 1, scale: 1 }}
-						transition={{ duration: 0.7, delay: 0.3, ease: 'easeOut' }}
-						className="hidden lg:flex flex-col items-center gap-6"
-					>
-						<TechStackFolder />
-
-						{/* Currently at chip */}
-						<div
-							className="card px-5 py-3 text-center"
-							style={{ minWidth: 200 }}
-						>
-							<p className="text-xs font-medium mb-0.5" style={{ color: 'var(--color-muted)' }}>Currently at</p>
-							<p className="text-sm font-bold" style={{ color: 'var(--color-text)' }}>Viettel IDC</p>
-							<p className="text-xs" style={{ color: 'var(--color-accent)' }}>NOC Intern</p>
-						</div>
-					</motion.div>
-
-				</div>
-			</div>
-		</section>
-	)
+  return (
+    <section id="hero">
+      <InteractiveDotGrid />
+      <div className="intro">
+        <div>
+          <div className="availability">Available for opportunities</div>
+          <h1>{me.name}<span>.</span></h1>
+          <h2 className="gradient-text">{me.title}</h2>
+          <p>I build web applications with Java, Spring Boot and React, from real-time messaging to music streaming.</p>
+          <div className="actions">
+            <a href="#projects">View projects <ArrowDown size={17}/></a>
+            <a href={me.cv} target="_blank" rel="noreferrer">View CV <ArrowUpRight size={17}/></a>
+          </div>
+          <div className="profiles">
+            <a href={me.github} aria-label="GitHub"><i className="devicon-github-original"/> GitHub</a>
+            <a href={me.linkedin} aria-label="LinkedIn"><i className="devicon-linkedin-plain"/> LinkedIn</a>
+            <a href={'mailto:'+me.email}><Mail size={16}/> Email</a>
+          </div>
+          <small className="flex items-center gap-2 mt-4"><MapPin size={14}/>{me.location}</small>
+        </div>
+        <StackArt/>
+      </div>
+    </section>
+  )
 }

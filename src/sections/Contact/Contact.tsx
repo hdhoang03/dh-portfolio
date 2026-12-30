@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, GitBranch, Link2, ArrowRight } from 'lucide-react'
 import { SectionWrapper } from '../../components/common/SectionWrapper'
@@ -31,6 +32,15 @@ const contactLinks = [
 ]
 
 export function Contact() {
+  const [copyLabel, setCopyLabel] = useState('Copy email')
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email)
+      setCopyLabel('Copied!')
+    } catch {
+      setCopyLabel(personalInfo.email)
+    }
+  }
   return (
     <SectionWrapper id="contact" alt>
       <div className="max-w-2xl mx-auto text-center">
@@ -124,6 +134,7 @@ export function Contact() {
             </a>
           ))}
         </motion.div>
+        <button className="mt-5 cursor-pointer underline underline-offset-4 text-sm" onClick={copyEmail} aria-live="polite">{copyLabel}</button>
       </div>
     </SectionWrapper>
   )

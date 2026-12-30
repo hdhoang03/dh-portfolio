@@ -187,8 +187,7 @@ export function Projects() {
     <SectionWrapper id="projects">
       <SectionTitle
         label="Projects"
-        title="Things I've built"
-        subtitle="A selection of work from real-time streaming to e-commerce backends."
+        title="Featured projects"
       />
 
       {/* Featured projects */}
@@ -207,7 +206,7 @@ export function Projects() {
             <div className={`${index % 2 === 1 ? 'lg:order-last' : ''}`}>
               {project.image ? (
                 <div
-                  className="relative rounded-2xl overflow-hidden group cursor-pointer"
+                  className="browser-frame relative rounded-2xl overflow-hidden group cursor-pointer"
                   onClick={() => openLightbox(project)}
                   role="button"
                   tabIndex={0}
@@ -217,7 +216,7 @@ export function Projects() {
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-56 sm:h-64 object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full aspect-video object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   {/* Hover overlay */}
                   <div
@@ -246,6 +245,13 @@ export function Projects() {
                     )}
                   </div>
                 </div>
+              ) : project.title === 'Bluedit' ? (
+                <div className="chat-flow">
+                  <span>BLUEDIT / PRIVATE CHAT</span>
+                  <strong>WebSocket</strong>
+                  <span>&#8597;</span>
+                  <strong>Redis Pub/Sub</strong>
+                </div>
               ) : (
                 <TerminalMockup title={project.title} tech={project.tech} />
               )}
@@ -269,18 +275,21 @@ export function Projects() {
                 {project.description}
               </p>
 
-              <ul className="flex flex-col gap-2 mb-5">
+              <details className="mb-5">
+                <summary className="cursor-pointer text-sm font-semibold mb-3">View case study</summary>
+                {project.title === 'Springtunes' && <p className="flow">Track play &rarr; RabbitMQ &rarr; Play count update</p>}
+                <ul className="flex flex-col gap-2 mb-5">
                 {project.highlights.map((h, i) => (
                   <li key={i} className="text-sm flex gap-2.5 leading-relaxed" style={{ color: 'var(--color-text-2)' }}>
                     <span className="mt-[0.45rem] w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--color-accent)' }} />
                     <span>{h}</span>
                   </li>
                 ))}
-              </ul>
+              </ul></details>
 
               {/* Tech stack */}
               <div className="flex flex-wrap gap-1.5 mb-5">
-                {project.tech.map((t) => (
+                {project.tech.slice(0, 5).map((t) => (
                   <span
                     key={t}
                     className="px-2 py-0.5 rounded-md text-xs font-medium"

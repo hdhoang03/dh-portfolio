@@ -17,17 +17,13 @@ function App() {
 			<Header />
 			<main>
 				<Hero />
-				<MarqueeBanner text="About me" />
-				<About />
-				<MarqueeBanner text="Skills & Technologies" reverse />
-				<Skills />
-				<MarqueeBanner text="Work Experience" />
-				<Experience />
-				<MarqueeBanner text="Projects" reverse />
-				<Projects />
-				<MarqueeBanner text="Education & Certifications" />
-				<Education />
-				<Contact />
+                <Projects />
+                <Experience />
+                <About />
+                <MarqueeBanner text="Java  /  Spring Boot  /  React  /  Redis  /  Docker" repeat={3} />
+                <Skills />
+                <Education />
+                <Contact />
 			</main>
 			<Footer />
 		</div>

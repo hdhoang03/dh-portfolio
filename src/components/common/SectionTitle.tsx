@@ -9,7 +9,7 @@ export function SectionTitle({ label, title, subtitle, align = 'left' }: Section
   const isCenter = align === 'center'
   return (
     <div className={`mb-12 ${isCenter ? 'text-center' : ''}`}>
-      <span className="tag mb-3 inline-block">{label}</span>
+      <span className="eyebrow mb-3 inline-block">{label}</span>
       <h2
         className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-2"
         style={{ color: 'var(--color-text)' }}
@@ -21,7 +21,6 @@ export function SectionTitle({ label, title, subtitle, align = 'left' }: Section
           {subtitle}
         </p>
       )}
-      <div className={`divider ${isCenter ? 'mx-auto' : ''}`} />
     </div>
   )
 }

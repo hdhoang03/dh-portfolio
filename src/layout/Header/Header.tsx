@@ -21,7 +21,7 @@ export function Header() {
 
   // close menu on resize to desktop
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 768) setMenuOpen(false) }
+    const onResize = () => { if (window.innerWidth >= 1024) setMenuOpen(false) }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
@@ -51,7 +51,7 @@ export function Header() {
         </a>
 
         {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => {
             const id = link.href.replace('#', '')
             const isActive = activeSection === id
@@ -78,7 +78,7 @@ export function Header() {
         </ul>
 
         {/* Right: Theme toggle + CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <button
             id="theme-toggle"
             onClick={toggle}
@@ -98,7 +98,7 @@ export function Header() {
         </div>
 
         {/* Mobile: theme + toggle */}
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           <button
             id="theme-toggle-mobile"
             onClick={toggle}
@@ -139,7 +139,7 @@ export function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="md:hidden overflow-hidden border-t"
+            className="lg:hidden overflow-hidden border-t"
             style={{
               background: 'color-mix(in srgb, var(--color-surface) 96%, transparent)',
               borderColor: 'var(--color-border)',
